@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+{% extends "campus/base.html" %}
+
+{% block body_block %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 mx-auto text-center mb-5 section-heading">
+                <br>
+                <h2>Modify Details</h2>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="jumbotron">
+            {% if messages %}
+                <div class="alert alert-success">
+                    {% for message in messages %}
+                        <strong>{{ message }}</strong>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    <ul>
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            
+            <form method="post">
+                {% csrf_token %}
+                <table class="table">
+                    <tr>
+                        <th><label for="id_phone_number">Phone number:</label></th>
+                        <td><input type="text" name="phone_number" maxlength="10" minlength="10" required id="id_phone_number" value="{{ form.phone_number.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_dob">DOB:</label></th>
+                        <td><input type="date" name="dob" id="id_dob" value="{{ form.dob.value }}"></td>  <!-- Optional field -->
+                    </tr>
+                    <tr>
+                        <th><label for="id_fathers_name">Father's name:</label></th>
+                        <td><input type="text" name="fathers_name" required id="id_fathers_name" value="{{ form.fathers_name.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_mothers_name">Mother's Name:</label></th>
+                        <td><input type="text" name="mothers_name" required id="id_mothers_name" value="{{ form.mothers_name.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label>Gender:</label></th>
+                        <td>
+                            <input type="radio" name="gender" value="female" {% if form.gender.value == 'female' %}checked{% endif %}> female
+                            <input type="radio" name="gender" value="male" {% if form.gender.value == 'male' %}checked{% endif %}> male
+                            <input type="radio" name="gender" value="others" {% if form.gender.value == 'others' %}checked{% endif %}> others
+                        </td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_place">Place:</label></th>
+                        <td><input type="text" name="place" required id="id_place" value="{{ form.place.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_email">Email:</label></th>
+                        <td><input type="email" name="email" required id="id_email" value="{{ form.email.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_name">Name:</label></th>
+                        <td><input type="text" name="name" required id="id_name" value="{{ form.name.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_languages">Languages:</label></th>
+                        <td><textarea name="languages" id="id_languages">{{ form.languages.value }}</textarea></td>  <!-- Optional field -->
+                    </tr>
+                    <tr>
+                        <th><label for="id_certifications_count">Certifications count:</label></th>
+                        <td><input type="number" name="certifications_count" required id="id_certifications_count" value="{{ form.certifications_count.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_internship">Internship:</label></th>
+                        <td><input type="text" name="internship" id="id_internship" value="{{ form.internship.value }}"></td>  <!-- Optional field -->
+                    </tr>
+                    <tr>
+                        <th><label for="id_class_10_cgpa">Class 10 percentage:</label></th>
+                        <td><input type="text" name="class_10_cgpa" required id="id_class_10_cgpa" value="{{ form.class_10_cgpa.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_class_12_percentage">Class 12 Percentage:</label></th>
+                        <td><input type="text" name="class_12_percentage" required id="id_class_12_percentage" value="{{ form.class_12_percentage.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_sop">Statement of Purpose:</label></th>
+                        <td><textarea name="sop" required id="id_sop">{{ form.sop.value }}</textarea></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_branch">Branch:</label></th>
+                        <td><input type="text" name="branch" required id="id_branch" value="{{ form.branch.value }}"></td>
+                    </tr>
+                    <!-- New fields -->
+                    <tr>
+                        <th><label for="id_registration_number">Registration Name:</label></th>
+                        <td><input type="text" name="registration_number" required id="id_registration_number" value="{{ form.registration_number.value }}"></td>
+                    </tr>
+                    <tr>
+                        <th><label for="id_cgpa_Btech">CGPA Btech:</label></th>
+                        <td><input type="text" name="cgpa_Btech" required id="id_cgpa_Btech" value="{{ form.cgpa_Btech.value }}"></td>
+                    </tr>
+                </table>
+                <button type="submit" class="btn btn-success">Submit</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
