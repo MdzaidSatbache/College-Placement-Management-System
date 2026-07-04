@@ -133,12 +133,19 @@ http://127.0.0.1:8000/
 
 Add screenshots of:
 - Home Page
-- <img width="1831" height="908" alt="Screenshot 2024-12-18 195639" src="https://github.com/user-attachments/assets/3b0f8791-ee59-4689-aaa4-1dd7f73395b8" />
+ <img width="1831" height="908" alt="Screenshot 2024-12-18 195639" src="https://github.com/user-attachments/assets/3b0f8791-ee59-4689-aaa4-1dd7f73395b8" />
 
 - Candidate Login
+  <img width="1821" height="907" alt="2" src="https://github.com/user-attachments/assets/084a2d3f-c79b-482c-9ba2-a7fd0129cbbd" />
+
 - Company Dashboard
+  <img width="1823" height="881" alt="Screenshot 2024-12-18 205906" src="https://github.com/user-attachments/assets/3f9fda4a-10c9-4aec-a43a-0f9257d1b9ba" />
+
 - Admin Dashboard
+  <img width="1825" height="911" alt="Screenshot 2024-12-18 200941" src="https://github.com/user-attachments/assets/c9b2efd1-62fa-4dc3-b9f6-599f0de5ed5f" />
+
 - Job Application Page
+ <img width="1828" height="912" alt="Screenshot 2024-12-18 202411" src="https://github.com/user-attachments/assets/af42852f-904d-45e2-90e9-76595a3f24c4" />
 
 ---
 
